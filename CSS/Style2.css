@@ -1,0 +1,124 @@
+    :root {
+        --s360-blue:    #0d6efd;
+        --s360-teal:    #0d9488;
+        --s360-dark:    #0a1628;
+        --s360-light:   #e8f4fd;
+        --s360-grad:    linear-gradient(135deg, #0a1628 0%, #0d4a6e 50%, #0d9488 100%);
+    }
+
+    * { font-family: 'Inter', sans-serif; }
+
+    body {
+        min-height: 100vh;
+        background: var(--s360-grad);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Círculos decorativos de fondo */
+    body::before, body::after {
+        content: '';
+        position: fixed;
+        border-radius: 50%;
+        opacity: .08;
+        background: #fff;
+        pointer-events: none;
+    }
+    body::before { width: 600px; height: 600px; top: -200px; right: -150px; }
+    body::after  { width: 400px; height: 400px; bottom: -150px; left: -100px; }
+
+    /* ── Card del login ── */
+    .login-card {
+        background: rgba(255,255,255,.97);
+        border-radius: 24px;
+        box-shadow: 0 32px 80px rgba(0,0,0,.35);
+        max-width: 440px;
+        width: 100%;
+        padding: 3rem 2.5rem;
+    }
+
+    /* ── Logo circular ── */
+    .logo-circle {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: var(--s360-grad);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.25rem;
+        box-shadow: 0 8px 24px rgba(13,110,253,.35);
+    }
+    .logo-circle i { font-size: 2.4rem; color: #fff; }
+
+    /* ── Nombre clínica ── */
+    .clinic-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--s360-dark);
+        line-height: 1;
+    }
+    .clinic-tagline { color: #64748b; font-size: .875rem; }
+
+    /* ── Inputs ── */
+    .form-control {
+        border-radius: 10px;
+        padding: .75rem 1rem;
+        border: 1.5px solid #e2e8f0;
+        font-size: .95rem;
+        transition: border-color .2s, box-shadow .2s;
+    }
+    .form-control:focus {
+        border-color: var(--s360-teal);
+        box-shadow: 0 0 0 3px rgba(13,148,136,.15);
+    }
+    .input-group-text {
+        border-radius: 10px 0 0 10px !important;
+        background: var(--s360-light);
+        border: 1.5px solid #e2e8f0;
+        border-right: none;
+        color: var(--s360-teal);
+    }
+    .input-group .form-control { border-radius: 0 10px 10px 0 !important; }
+
+    /* ── Botón principal ── */
+    .btn-login {
+        background: var(--s360-grad);
+        border: none;
+        border-radius: 12px;
+        padding: .8rem;
+        font-weight: 600;
+        font-size: 1rem;
+        letter-spacing: .03em;
+        color: #fff;
+        transition: opacity .2s, transform .15s;
+    }
+    .btn-login:hover  { opacity: .9; transform: translateY(-1px); color:#fff; }
+    .btn-login:active { transform: translateY(0); }
+
+    /* ── Credenciales de demo ── */
+    .demo-hint {
+        background: var(--s360-light);
+        border-left: 4px solid var(--s360-teal);
+        border-radius: 0 8px 8px 0;
+        font-size: .8rem;
+        color: #334155;
+    }
+
+    /* ── Pie del card ── */
+    .login-footer { font-size: .78rem; color: #94a3b8; }
+
+    /* Toggle contraseña */
+    .toggle-pass {
+        border: 1.5px solid #e2e8f0;
+        border-left: none;
+        border-radius: 0 10px 10px 0 !important;
+        background: var(--s360-light);
+        color: #64748b;
+        cursor: pointer;
+    }
+    .toggle-pass:hover { color: var(--s360-teal); }
